@@ -47,7 +47,7 @@ export default function ResultsDisplay({ result, onPrint, onReset }: ResultsDisp
               </Badge>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-muted-foreground">Studenti DSA:</span>
+              <span className="text-sm font-medium text-muted-foreground">Studenti DA:</span>
               <Badge variant="secondary" data-testid="text-da-students">
                 {result.daStudents}
               </Badge>

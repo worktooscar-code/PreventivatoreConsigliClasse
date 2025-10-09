@@ -136,7 +136,7 @@ export default function CalculatorForm({ onCalculate }: CalculatorFormProps) {
           name="daStudents"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Numero Studenti DSA</FormLabel>
+              <FormLabel>Numero Studenti DA</FormLabel>
               <FormControl>
                 <Input
                   {...field}
@@ -149,7 +149,7 @@ export default function CalculatorForm({ onCalculate }: CalculatorFormProps) {
                 />
               </FormControl>
               <FormDescription>
-                Studenti con Disturbi Specifici dell'Apprendimento
+                Studenti con Disturbi dell'Apprendimento
               </FormDescription>
               <FormMessage />
             </FormItem>

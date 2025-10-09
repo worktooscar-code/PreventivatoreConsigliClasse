@@ -1,5 +1,5 @@
 import type { CalculationResult } from "@shared/schema";
-import schoolLogo from "@assets/stock_images/italian_school_educa_2e75ee66.jpg";
+import schoolLogo from "@assets/logo_1759997996035.png";
 
 interface PrintReportProps {
   result: CalculationResult;
@@ -58,7 +58,7 @@ export default function PrintReport({ result }: PrintReportProps) {
                 <td className="py-3">{result.fifthYearClasses}</td>
               </tr>
               <tr className="border-b">
-                <td className="py-3 font-medium">Studenti DSA:</td>
+                <td className="py-3 font-medium">Studenti DA:</td>
                 <td className="py-3">{result.daStudents}</td>
               </tr>
             </tbody>

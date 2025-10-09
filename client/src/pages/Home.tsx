@@ -5,7 +5,7 @@ import ResultsDisplay from "@/components/ResultsDisplay";
 import PrintReport from "@/components/PrintReport";
 import ThemeToggle from "@/components/ThemeToggle";
 import type { TeacherCalculation, CalculationResult } from "@shared/schema";
-import schoolLogo from "@assets/stock_images/italian_school_educa_2e75ee66.jpg";
+import schoolLogo from "@assets/logo_1759997996035.png";
 
 export default function Home() {
   const [result, setResult] = useState<CalculationResult | null>(null);
