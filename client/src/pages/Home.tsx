@@ -11,7 +11,7 @@ export default function Home() {
 
   const calculateHours = (data: TeacherCalculation): CalculationResult => {
     const baseHours = data.totalClasses * 5;
-    const firstYearHours = data.firstYearClasses * 3;
+    const firstYearHours = data.firstYearClasses * 1;
     const fifthYearHours = data.fifthYearClasses * 1;
     const totalHours = baseHours + firstYearHours + fifthYearHours;
 
@@ -84,7 +84,7 @@ export default function Home() {
         <footer className="border-t mt-12">
           <div className="container mx-auto px-4 py-6 text-center text-sm text-muted-foreground">
             <p>
-              Formula di calcolo: (Classi totali × 5) + (Classi prime × 3) +
+              Formula di calcolo: (Classi totali × 5) + (Classi prime × 1) +
               (Classi quinte × 1)
             </p>
           </div>

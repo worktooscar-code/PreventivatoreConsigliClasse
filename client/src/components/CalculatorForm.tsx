@@ -98,7 +98,7 @@ export default function CalculatorForm({ onCalculate }: CalculatorFormProps) {
                 />
               </FormControl>
               <FormDescription>
-                Numero di classi prime (moltiplicatore +3 ore)
+                Numero di classi prime (moltiplicatore +1 ora)
               </FormDescription>
               <FormMessage />
             </FormItem>

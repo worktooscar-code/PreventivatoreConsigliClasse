@@ -7,10 +7,10 @@ export default function PrintReportExample() {
     totalClasses: 5,
     firstYearClasses: 1,
     fifthYearClasses: 2,
-    totalHours: 30,
+    totalHours: 28,
     breakdown: {
       baseHours: 25,
-      firstYearHours: 3,
+      firstYearHours: 1,
       fifthYearHours: 2,
     },
   };

@@ -77,7 +77,7 @@ export default function PrintReport({ result }: PrintReportProps) {
               <tr className="border-b">
                 <td className="py-3 px-4">Ore aggiuntive classi prime</td>
                 <td className="py-3 px-4 text-right">
-                  {result.firstYearClasses} × 3
+                  {result.firstYearClasses} × 1
                 </td>
                 <td className="py-3 px-4 text-right font-medium">
                   {result.breakdown.firstYearHours}

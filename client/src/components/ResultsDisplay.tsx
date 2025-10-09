@@ -61,7 +61,7 @@ export default function ResultsDisplay({ result, onPrint, onReset }: ResultsDisp
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">
-                  Ore classi prime ({result.firstYearClasses} × 3)
+                  Ore classi prime ({result.firstYearClasses} × 1)
                 </span>
                 <span className="font-medium" data-testid="text-first-year-hours">
                   {result.breakdown.firstYearHours} ore

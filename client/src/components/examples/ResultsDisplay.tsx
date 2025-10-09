@@ -7,10 +7,10 @@ export default function ResultsDisplayExample() {
     totalClasses: 6,
     firstYearClasses: 2,
     fifthYearClasses: 1,
-    totalHours: 37,
+    totalHours: 33,
     breakdown: {
       baseHours: 30,
-      firstYearHours: 6,
+      firstYearHours: 2,
       fifthYearHours: 1,
     },
   };
