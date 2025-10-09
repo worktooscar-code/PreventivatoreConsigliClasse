@@ -5,6 +5,7 @@ import ResultsDisplay from "@/components/ResultsDisplay";
 import PrintReport from "@/components/PrintReport";
 import ThemeToggle from "@/components/ThemeToggle";
 import type { TeacherCalculation, CalculationResult } from "@shared/schema";
+import schoolLogo from "@assets/stock_images/italian_school_educa_2e75ee66.jpg";
 
 export default function Home() {
   const [result, setResult] = useState<CalculationResult | null>(null);
@@ -43,14 +44,21 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       <div className="print:hidden">
         <header className="border-b">
-          <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold text-foreground">
-                ProspettoMetro Consigli di Classe
-              </h1>
-              <p className="text-sm text-muted-foreground">
-                Istituto Romagnosi
-              </p>
+          <div className="container mx-auto px-4 py-4 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <img 
+                src={schoolLogo} 
+                alt="ISIS G.D. Romagnosi Logo" 
+                className="h-16 w-auto object-contain"
+              />
+              <div>
+                <h1 className="text-2xl font-bold text-foreground">
+                  ProspettoMetro Consigli di Classe
+                </h1>
+                <p className="text-sm text-muted-foreground">
+                  ISIS G.D. Romagnosi - Erba
+                </p>
+              </div>
             </div>
             <ThemeToggle />
           </div>

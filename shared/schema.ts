@@ -5,6 +5,7 @@ export const teacherCalculationSchema = z.object({
   totalClasses: z.number().int().min(1, "Deve avere almeno 1 classe"),
   firstYearClasses: z.number().int().min(0, "Non può essere negativo"),
   fifthYearClasses: z.number().int().min(0, "Non può essere negativo"),
+  daStudents: z.number().int().min(0, "Non può essere negativo"),
 }).refine(
   (data) => data.firstYearClasses + data.fifthYearClasses <= data.totalClasses,
   {

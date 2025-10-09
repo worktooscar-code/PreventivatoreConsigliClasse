@@ -1,4 +1,5 @@
 import type { CalculationResult } from "@shared/schema";
+import schoolLogo from "@assets/stock_images/italian_school_educa_2e75ee66.jpg";
 
 interface PrintReportProps {
   result: CalculationResult;
@@ -14,16 +15,24 @@ export default function PrintReport({ result }: PrintReportProps) {
   return (
     <div className="hidden print:block">
       <div className="max-w-4xl mx-auto p-8">
-        <div className="text-center mb-8 border-b-2 border-gray-800 pb-6">
-          <h1 className="text-3xl font-bold mb-2">
-            Istituto Romagnosi
-          </h1>
-          <h2 className="text-xl font-semibold">
-            Prospetto Consigli di Classe
-          </h2>
-          <p className="text-sm text-gray-600 mt-2">
-            Calcolo Ore di Impegno Annuale
-          </p>
+        <div className="flex items-center justify-between mb-8 border-b-2 border-gray-800 pb-6">
+          <img 
+            src={schoolLogo} 
+            alt="ISIS G.D. Romagnosi Logo" 
+            className="h-20 w-auto object-contain"
+          />
+          <div className="text-center flex-1">
+            <h1 className="text-3xl font-bold mb-2">
+              ISIS G.D. Romagnosi
+            </h1>
+            <h2 className="text-xl font-semibold">
+              Prospetto Consigli di Classe
+            </h2>
+            <p className="text-sm text-gray-600 mt-2">
+              Calcolo Ore di Impegno Annuale
+            </p>
+          </div>
+          <div className="w-20"></div>
         </div>
 
         <div className="mb-8">
@@ -47,6 +56,10 @@ export default function PrintReport({ result }: PrintReportProps) {
               <tr className="border-b">
                 <td className="py-3 font-medium">Classi Quinte:</td>
                 <td className="py-3">{result.fifthYearClasses}</td>
+              </tr>
+              <tr className="border-b">
+                <td className="py-3 font-medium">Studenti DSA:</td>
+                <td className="py-3">{result.daStudents}</td>
               </tr>
             </tbody>
           </table>

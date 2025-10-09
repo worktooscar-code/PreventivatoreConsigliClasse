@@ -26,6 +26,7 @@ export default function CalculatorForm({ onCalculate }: CalculatorFormProps) {
       totalClasses: 0,
       firstYearClasses: 0,
       fifthYearClasses: 0,
+      daStudents: 0,
     },
   });
 
@@ -124,6 +125,31 @@ export default function CalculatorForm({ onCalculate }: CalculatorFormProps) {
               </FormControl>
               <FormDescription>
                 Numero di classi quinte (moltiplicatore +1 ora)
+              </FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="daStudents"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Numero Studenti DSA</FormLabel>
+              <FormControl>
+                <Input
+                  {...field}
+                  type="number"
+                  min="0"
+                  placeholder="0"
+                  data-testid="input-da-students"
+                  className="min-h-12"
+                  onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
+                />
+              </FormControl>
+              <FormDescription>
+                Studenti con Disturbi Specifici dell'Apprendimento
               </FormDescription>
               <FormMessage />
             </FormItem>

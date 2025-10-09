@@ -7,6 +7,7 @@ export default function ResultsDisplayExample() {
     totalClasses: 6,
     firstYearClasses: 2,
     fifthYearClasses: 1,
+    daStudents: 3,
     totalHours: 33,
     breakdown: {
       baseHours: 30,

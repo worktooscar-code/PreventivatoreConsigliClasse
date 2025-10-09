@@ -7,6 +7,7 @@ export default function PrintReportExample() {
     totalClasses: 5,
     firstYearClasses: 1,
     fifthYearClasses: 2,
+    daStudents: 2,
     totalHours: 28,
     breakdown: {
       baseHours: 25,

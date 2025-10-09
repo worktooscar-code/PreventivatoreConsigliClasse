@@ -46,6 +46,12 @@ export default function ResultsDisplay({ result, onPrint, onReset }: ResultsDisp
                 {result.fifthYearClasses}
               </Badge>
             </div>
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium text-muted-foreground">Studenti DSA:</span>
+              <Badge variant="secondary" data-testid="text-da-students">
+                {result.daStudents}
+              </Badge>
+            </div>
           </div>
 
           <div className="border-t pt-6">
