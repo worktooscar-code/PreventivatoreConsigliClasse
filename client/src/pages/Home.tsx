@@ -1,14 +1,44 @@
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import CalculatorForm from "@/components/CalculatorForm";
 import ResultsDisplay from "@/components/ResultsDisplay";
 import PrintReport from "@/components/PrintReport";
 import ThemeToggle from "@/components/ThemeToggle";
+import { useToast } from "@/hooks/use-toast";
 import type { TeacherCalculation, CalculationResult } from "@shared/schema";
+import { apiRequest } from "@/lib/queryClient";
 import schoolLogo from "@assets/logo_1759997996035.png";
 
 export default function Home() {
   const [result, setResult] = useState<CalculationResult | null>(null);
+  const { toast } = useToast();
+
+  const saveCalculationMutation = useMutation({
+    mutationFn: async (data: { 
+      teacherName: string;
+      totalClasses: number;
+      firstYearClasses: number;
+      fifthYearClasses: number;
+      daStudents: number;
+      totalHours: number;
+    }) => {
+      return await apiRequest("POST", "/api/calculations", data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Calcolo salvato",
+        description: "Il calcolo è stato salvato nel database con successo.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Errore",
+        description: "Non è stato possibile salvare il calcolo.",
+        variant: "destructive",
+      });
+    },
+  });
 
   const calculateHours = (data: TeacherCalculation): CalculationResult => {
     const baseHours = data.totalClasses * 5;
@@ -30,6 +60,16 @@ export default function Home() {
   const handleCalculate = (data: TeacherCalculation) => {
     const calculatedResult = calculateHours(data);
     setResult(calculatedResult);
+    
+    // Save to database
+    saveCalculationMutation.mutate({
+      teacherName: calculatedResult.teacherName,
+      totalClasses: calculatedResult.totalClasses,
+      firstYearClasses: calculatedResult.firstYearClasses,
+      fifthYearClasses: calculatedResult.fifthYearClasses,
+      daStudents: calculatedResult.daStudents,
+      totalHours: calculatedResult.totalHours,
+    });
   };
 
   const handlePrint = () => {
